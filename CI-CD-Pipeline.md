@@ -103,7 +103,10 @@ This is just one possible way to run the action. You can define a lot more stuff
 
 Commit and push your .github/workflows/autodeploy.yml file to see if it worked. You can also do some changes in your web application to see if it got deployed correctly. Inside your Github repository in menu tab `Actions` you can see all your ongoing actions. Open your Netlify project url to see if it worked.
 
+![Successful Github Action](https://github.com/leonardo1710/WebEngineeringSDE/blob/main/2WebDeveloperToolchain/images/action_successful.PNG)
+
 > Note: If you get an error message when trying to push the autodeploy.yml - `GitHub Actions Error -refusing to allow an OAuth App to create or update workflow` - you need to create a new personal access token in Github and set this token in the Windows Credential Manager. See [following issue](https://github.com/gitextensions/gitextensions/issues/4916#issuecomment-557509451) for more details
+
 
 
 
