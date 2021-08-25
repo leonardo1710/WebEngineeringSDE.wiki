@@ -34,8 +34,13 @@ With [Github Actions](https://docs.github.com/en/actions) you can automate proce
 As you may noticed, Netlify already provides an autodeploy out of the box, but for this small tutorial we will use Github Actions and Netlify together, because Netlify automatically builds and deploys your app on each push of source code (when built successful). In our case we do not want to deploy every push, but only changes made to a specific branch (like master branch). Furthermore, Github Actions includes 2000 free minutes per month for private repositories and unlimited minutes for public repositories (2021). 
 
 ## Configuration of Netlify for Deployment with Github Actions
-Firstly, head to [Netlify](https://www.netlify.com/) and sign in and create a **New site from Git** on your personal dashboard. Choose Github and authorize Netlify to use Github. 
+Firstly, head to [Netlify](https://www.netlify.com/) and sign in and create a **New site from Git** on your personal dashboard. Choose Github and authorize Netlify to use Github. In a next step select your Github repository and give access to netlify (see image below).
+
 ![Authorize Netlify](https://github.com/leonardo1710/WebEngineeringSDE/blob/main/2WebDeveloperToolchain/images/authorize_netlify.PNG)
+
+Afterwards, you have to set some build settings for your project. Select your main (or master) branch in `Branch to deploy`. You can leave out the field `Base directory` - if you have no subrepositories (eg. some directories you would not like to deploy). Define the `Build command` with the command from your npm build script (typically `npm run build`) and name your distribution directory as such (eg. `/dist`). You can see the settings from my npm/webpack Tutorial project in the image below.
+
+![Main Netlify Settings](https://github.com/leonardo1710/WebEngineeringSDE/blob/main/2WebDeveloperToolchain/images/netlify_main_settings.PNG)
 
 
 
