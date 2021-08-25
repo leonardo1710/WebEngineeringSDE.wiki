@@ -21,8 +21,14 @@ The process of Continuous Deployment builds upon a Continuous Integration pipeli
 * Create an Account on [Netlify](https://www.netlify.com/)
 
 ## What is Github Actions?
+With [Github Actions](https://docs.github.com/en/actions) you can automate processes (build, test and deployment) of your project directly from Github. These processes can be triggered from certain events like pushing of code, new releases and so on.
 
 ## What is Netlify?
+Netlify is an all-in-one platform for automating modern web projects. Replace your hosting infrastructure, continuous integration, and deployment pipeline with a single workflow ([Netlify Docs](https://docs.netlify.com/)). In short, Netlify will help you to deploy your application easily by:
+* Connecting your repository to Netlify
+* Configuring your application build settings
+* Deploying your application
+
 
 
 
