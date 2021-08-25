@@ -20,14 +20,20 @@ The process of Continuous Deployment builds upon a Continuous Integration pipeli
 * Project Setup with npm and Webpack [See "How To"](https://github.com/leonardo1710/WebEngineeringSDE/tree/main/2WebDeveloperToolchain)
 * Create an Account on [Netlify](https://www.netlify.com/)
 
-## What is Github Actions?
-With [Github Actions](https://docs.github.com/en/actions) you can automate processes (build, test and deployment) of your project directly from Github. These processes can be triggered from certain events like pushing of code, new releases and so on.
-
 ## What is Netlify?
 Netlify is an all-in-one platform for automating modern web projects. Replace your hosting infrastructure, continuous integration, and deployment pipeline with a single workflow ([Netlify Docs](https://docs.netlify.com/)). In short, Netlify will help you to deploy your application easily by:
 * Connecting your repository to Netlify
 * Configuring your application build settings
 * Deploying your application
+
+## What is Github Actions?
+With [Github Actions](https://docs.github.com/en/actions) you can automate processes (build, test and deployment) of your project directly from Github. These processes can be triggered from certain events like pushing of code, new releases and so on.
+
+## Why Netlify and Github Actions?
+As you may noticed, Netlify already provides an autodeploy out of the box, but for this small tutorial we will use Github Actions and Netlify together, because Netlify automatically builds and deploys your app on each push of source code (when built successful). In our case we do not want to deploy every push, but only changes made to a specific branch (like master branch). Furthermore, Github Actions includes 2000 free minutes per month for private repositories and unlimited minutes for public repositories (2021). 
+
+## Configuration of Netlify for Deployment with Github Actions
+
 
 
 
