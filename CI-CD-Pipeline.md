@@ -63,6 +63,47 @@ We will now generate two secrets in our Github repository, one or the access tok
 Newly created secrets should look like this:
 ![Github added secrets](https://github.com/leonardo1710/WebEngineeringSDE/blob/main/2WebDeveloperToolchain/images/netlify_secrets_github.PNG)
 
+#### Create a Github Action - Workflow
+Now create a workflow which builds (and optionally runs tests) if we push to the main (master) branch. For that, create a `.github/workflows/` directory in your project root and add an `autodeploy.yml` file inside `/workflows`. 
+
+The code for your `autodeploy.yml` file should look the following:
+
+``` yml
+name: Auto Deploy
+on:
+  push:
+    branches: [main] # run on pushes to main branch - change name to your branch name
+jobs:
+  build-and-test: # name of the job
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2 # setup the repository in the runner
+      - name: Setup Node.js # setup Node.js in the runner
+        uses: actions/setup-node@v1
+        with:
+          node-version: '12'
+      - uses: actions/cache@v2
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: ${{ runner.os }}-node-
+      - run: npm ci # install dependencies
+      - run: npm run build --if-present # build the project
+      ## - run: npm run test:unit # run the tests
+      # deploy site to netlify using secrets created on repository
+      - uses: netlify/actions/cli@master 
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }} # use the names of your secrets in github here
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_API_ID }} # use the names of your secrets in github here
+        with:
+          args: deploy --dir=dist --prod
+```
+
+This is just one possible way to run the action. You can define a lot more stuff - like deploy only if commits have a specfic label and so on. For more details of how to define your Github Actions with Netlify see [here](https://github.com/marketplace/actions/netlify-deploy).
+
+Commit and push your .github/workflows/autodeploy.yml file to see if it worked. You can also do some changes in your web application to see if it got deployed correctly. Inside your Github repository in menu tab `Actions` you can see all your ongoing actions. Open your Netlify project url to see if it worked.
+
+> Note: If you get an error message when trying to push the autodeploy.yml - `GitHub Actions Error -refusing to allow an OAuth App to create or update workflow` - you need to create a new personal access token in Github and set this token in the Windows Credential Manager. See [following issue](https://github.com/gitextensions/gitextensions/issues/4916#issuecomment-557509451) for more details
 
 
 
