@@ -128,6 +128,8 @@ Commit and push your .github/workflows/autodeploy.yml file to see if it worked. 
 ## Further Reading
 [Introduction to Github Actions](https://docs.github.com/en/actions/learn-github-actions/introduction-to-github-actions)
 
+[Workflow Syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions)
+
 
 
 
