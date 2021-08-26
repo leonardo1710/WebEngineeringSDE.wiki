@@ -107,6 +107,9 @@ Commit and push your .github/workflows/autodeploy.yml file to see if it worked. 
 
 > Note: If you get an error message when trying to push the autodeploy.yml - `GitHub Actions Error -refusing to allow an OAuth App to create or update workflow` - you need to create a new personal access token in Github and set this token in the Windows Credential Manager. See [following issue](https://github.com/gitextensions/gitextensions/issues/4916#issuecomment-557509451) for more details
 
+## Further Reading
+[Introduction to Github Actions](https://docs.github.com/en/actions/learn-github-actions/introduction-to-github-actions)
+
 
 
 
