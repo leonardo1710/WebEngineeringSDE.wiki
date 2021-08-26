@@ -46,6 +46,8 @@ Actions are the smallest building part of workflows. You can create your own act
 #### <a name="runner">Runner</a>
 Runners are the servers on which the workflows run. Github provides some predefined runners that you can use. It is also possible to host your own runner. If you use runners from Github itself you can choose from different OS runners: Ubuntu Linux, Microsoft Windows or macOS.
 
+![Github Actions components](https://docs.github.com/assets/images/help/images/overview-actions-design.png)
+
 ## Why Netlify and Github Actions?
 As you may noticed, Netlify already provides an autodeploy out of the box, but for this small tutorial we will use Github Actions and Netlify together, because Netlify automatically builds and deploys your app on each push of source code (when built successful). In our case we do not want to deploy every push, but only changes made to a specific branch (like master branch). Furthermore, Github Actions includes 2000 free minutes per month for private repositories and unlimited minutes for public repositories (2021). 
 
@@ -85,33 +87,33 @@ Now create a workflow which builds (and optionally runs tests) if we push to the
 The code for your `autodeploy.yml` file should look the following:
 
 ``` yml
-name: Auto Deploy
-on:
-  push:
-    branches: [main] # run on pushes to main branch - change name to your branch name
-jobs:
-  build-and-test: # name of the job
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2 # setup the repository in the runner
+name: Auto Deploy # optional name of workflow; it will be shown in Github Actions tab
+on: # specify events on which the workflow shall be triggered
+  push: # when push event occurs
+    branches: [main] # only when push event on master branch occurs
+jobs: # define jobs to run
+  build-and-test: # name of the job; can be anything you like
+    runs-on: ubuntu-latest # configures job to run on Ubuntu runner
+    steps: # group of steps that shall be run; can either be actions or shell commands
+      - uses: actions/checkout@v2 # setup the repository in the runner; chechout@v2 is an action that checks out your repository and downloads it to the runner
       - name: Setup Node.js # setup Node.js in the runner
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v1 # This step uses the actions/setup-node@v2 action to install the specified version of the node software package on the runner, which gives you access to the npm command
         with:
           node-version: '12'
-      - uses: actions/cache@v2
+      - uses: actions/cache@v2 # This action allows caching dependencies and build outputs to improve workflow execution time.
         with:
           path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: ${{ runner.os }}-node-
-      - run: npm ci # install dependencies
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }} # An explicit key for restoring and saving the cache
+          restore-keys: ${{ runner.os }}-node- # An ordered list of keys to use for restoring the cache if no cache hit occurred for key
+      - run: npm ci # install project dependencies
       - run: npm run build --if-present # build the project
       ## - run: npm run test:unit # run the tests
       # deploy site to netlify using secrets created on repository
-      - uses: netlify/actions/cli@master 
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }} # use the names of your secrets in github here
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_API_ID }} # use the names of your secrets in github here
-        with:
+      - uses: netlify/actions/cli@master # This Action enables arbitrary actions with the Netlify CLI
+        env: # environment variables used for netlify action
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_API_ID }}
+        with: # A map of the input parameters defined by the action. Each input parameter is a key/value pair. 
           args: deploy --dir=dist --prod
 ```
 
