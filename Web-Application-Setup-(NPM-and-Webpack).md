@@ -276,7 +276,7 @@ our `npm scripts`  inside `package.json`:
 ```
 When running `npm run build` (instead of npm start) in our command line, Webpack will generate a
 “real” bundle.js file in out dist folder.
-To check whether all everything is running correctly with our dist folder, we can run the generated
+To check whether all is running correctly with our dist folder, we can run the generated
 `bundle.js` on any local web server. For example:
 
 ```shell
@@ -289,7 +289,7 @@ When everything works as expected, the `/dist` folder can be uploaded to any web
 
 The run build command will create a new bundle.js every time. If the Webpack pipeline becomes
 more complex, Webpack will generate more than just a bundle.js for you. To prevent the `dist` folder
-from becoming too messy, we can clean the it before running a build. The problem with
+from becoming too messy, we can clean it before running a build. The problem with
 that approach is that we have to manually create the `index.html` file every time we clean the
 folder.
 
