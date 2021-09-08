@@ -354,6 +354,10 @@ npm install --save-dev clean-webpack-plugin
 Add the plugin inside `webpack.config.js` file:
 
 ``` javascript
+  // Imports
+  ...
+  const { CleanWebpackPlugin } = require('clean-webpack-plugin'); 
+
   // 4
   // Add plugins for webpack here
   plugins: [
@@ -371,6 +375,7 @@ npx http-server dist
 ```
 > Note that you have to rebuild the bundle.js if you did any changes with `npm run build` - 
 This is not necessary if you use the development server eg. `npm start`
+> Maybe you need to install http-server if you have not already, with `npm i http-server`
 
 ### <a name="webpack_dev_prod">Webpack Development and Build Configurations</a>
 So far, we have used a common Webpack configuration file to handle development and production code. However, it is possible to introduce a configuration file for each mode. To do so create two files in your root repository: `webpack.dev.js` and ``webpack.prod.js` and copy paste your `webpack.config.js` code in each. After that you need to update your `package.json` scripts:
@@ -584,3 +589,6 @@ import './styles/style.scss';
 console.log('Hello npm project!');
 ```
 The SCSS to CSS conversion should work now. Run your development server to see if it works.
+
+## Example Repository
+See [here](https://github.com/leonardo1710/WebEngineeringSDE/tree/main/2WebDeveloperToolchain/my-project) for a working example.
