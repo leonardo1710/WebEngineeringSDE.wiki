@@ -591,4 +591,4 @@ console.log('Hello npm project!');
 The SCSS to CSS conversion should work now. Run your development server to see if it works.
 
 ## Example Repository
-See [here](https://github.com/leonardo1710/WebEngineeringSDE/tree/main/2WebDeveloperToolchain/my-project) for a working example.
+See [here](https://github.com/leonardo1710/WebEngineeringSDE/tree/main/2WebDeveloperToolchain/my-project) for a working example repository from this guide.
