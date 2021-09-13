@@ -527,6 +527,8 @@ To do so, you have to install it with npm:
 ``` shell
 npx install-peerdeps --dev eslint-config-airbnb
 ```
+> Note: if your NPM version is > 6 you might run into an `ERR undefined` when installing the eslint-config-airbnb package. To solve this error run `npm install eslint --save-dev` to install the correct packages. See [this Stackoverflow issue](https://stackoverflow.com/questions/66967270/err-undefined-while-installing-airbnb-eslint/67375717#67375717) for more details.
+
 And extend your `.eslintrc`:
 ``` json
 {
