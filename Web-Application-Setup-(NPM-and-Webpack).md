@@ -413,13 +413,12 @@ It is also possible to create a common webpack configuration file, which holds c
 ## <a name="babel">4. Integrate Babel</a>
 Babel enables you writing code with Javascript features that are not supported by most browser yet (eg. Javascript ES6 features). Not supported code is transpiled back to vanilla (plain) Javascript so that every environment can interpret it.
 
-You can try it out before installing and configuring Babel - if you still have the Internet Explorer installed on your machine.
+You can try it out before installing and configuring Babel - if you still have the Internet Explorer installed on your machine or Chrome v 4-84.
 
-For example, update your `index.js` file with an arrow function (which is an ES6 feature):
+For example, update your `index.js` file with the nullish coalescing operator (which is an ES2020 feature):
 ``` javascript
-const hello = () => console.log("hello world!");
-
-hello();
+let username = undefined ?? "Guest";  // nullish coalescing operator in ES2020
+console.log(username);
 
 ```
 This code should give you an error (probably a syntax error) if you try to run it in IE.
@@ -493,6 +492,7 @@ Since the project uses Webpack, you have to tell Webpack that you want to use ES
 npm install --save-dev eslint-loader
 npm install --save-dev babel-eslint
 ```
+> Attention: if you get an **ERESOLVE unable to resolve dependency tree** Error (NPM v7 or higher) you need to write the command like so: `npm install --save-dev eslint-loader --legacy-peer-deps` ([see issue](https://stackoverflow.com/questions/56738226/how-to-fix-the-peer-dependencies-installation-problem))
 
 Next, you can use the Webpack Loader for ESLint in your `webpack.config.js` files:
 
