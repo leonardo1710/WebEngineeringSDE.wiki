@@ -126,7 +126,7 @@ touch index.html
 > The `/dist` folder is the so-called distribution folder (can have any name you want). The folder will be used to serve your application from a local or remote web server. The distribution folder will be everything you need to publish your web application.
 
 ### Project Bundler - Why?
-Without dependency management and project bundlers, we would add the Javascript file to our HTML like this:
+Without dependency management and project bundlers, we would add Javascript files to our HTML like this:
 ``` html
 <!DOCTYPE html>
 <html>
@@ -136,6 +136,8 @@ Without dependency management and project bundlers, we would add the Javascript 
   <body>
     <h1>Hello Webpack</h1>
     <script src="../src/index.js"></script>
+<script src="../src/myscript2.js"></script>
+<script src="../src/myscript3.js"></script>
   </body>
 </html>
 ```
@@ -179,12 +181,12 @@ Change the npm scripts section inside `package.json` to start the project with w
 
 Run `npm start` in your command line to start the Webpack Development Server. To see the output,
 navigate to your `dist/index.html` and open it in a browser. The browser DevTools indicate that the
-bundle.js file cannot be found. That's because we didn't tell Webpack yet to generate it for us. 
+**bundle.js** file cannot be found. That's because we didn't tell Webpack yet to generate it for us (if you cannot see any error in your console you propably forgot to add the script tag from step before). 
 
 Next, let's
 see how we can bundle our source code files from the `/src` folder into the `/dist` folder with Webpack.
 
-> Note: to stop the Webpack Development Server you have to press CTRL + C two times
+> Note: to stop the Webpack Development Server you have to press CTRL + C in your Shell.
 
 Therefore, add the following addition to your `npm start` script in your `package.json` file:
 
@@ -250,19 +252,19 @@ module.exports = {
 Now we can start the Development Server again. After running `npm start`, we get a URL where the application is running in the command line (eg: Project is running at http://localhost:8080/). If you open
 the URL in the browser, you should see the console.log() from the `index.js` file inside the DevTools Console.
 
-<b>Success!</b> You integrated Webpack to our npm project and defined a correct setup for bundling our project
+<b>Success!</b> You integrated Webpack to your npm project and defined a correct setup for bundling the project
 assets. You are now able to import other packages or script files into your index.js. They will be all
-bundled into your bundle.js file through Webpack.
+bundled into your bundle.js file through Webpack. Try it out and examine your scripts in the Browser DevTool!
 
 ## <a name="webpack_prod">3. Production Build with Webpack</a>
 In Webpack there are two modes to build your Javascript application: 
-- development and 
-- production
+- **development** and 
+- **production**
 
 In the first sections, we configured Webpack with a local development project (Dev Server).
 For <b>production mode</b>, we only need to have all the build files on the web server. Since Webpack
 bundles all of Javascript source code into one `bundle.js` file that is linked in the `dist/index.html` file,
-we only need these two files on our web server to display your web application for anyone.
+we only need these two files on our web server to display our web application to anyone.
 With de Webpack Dev Server, the `bundle.js` file is created on the fly – this is why we will never really
 “see” the file. With Webpack it is possible to actually build the application for production (and
 create a `bundle.js` file – which can be uploaded to a webserver). We can do so by adding a `build` to
@@ -275,8 +277,8 @@ our `npm scripts`  inside `package.json`:
   },
 ```
 When running `npm run build` (instead of npm start) in our command line, Webpack will generate a
-“real” bundle.js file in out dist folder.
-To check whether all is running correctly with our dist folder, we can run the generated
+“real” bundle.js file in our /dist folder.
+To check whether all is running correctly with the dist folder, we can run the generated
 `bundle.js` on any local web server. For example:
 
 ```shell
@@ -287,7 +289,7 @@ When everything works as expected, the `/dist` folder can be uploaded to any web
 
 ### <a name="webpack_prod_advanced">Advanced Webpack production build</a>
 
-The run build command will create a new bundle.js every time. If the Webpack pipeline becomes
+The `npm run build` command will create a new bundle.js every time. If the Webpack pipeline becomes
 more complex, Webpack will generate more than just a bundle.js for you. To prevent the `dist` folder
 from becoming too messy, we can clean it before running a build. The problem with
 that approach is that we have to manually create the `index.html` file every time we clean the
@@ -378,7 +380,7 @@ This is not necessary if you use the development server eg. `npm start`
 > Maybe you need to install http-server if you have not already, with `npm i http-server`
 
 ### <a name="webpack_dev_prod">Webpack Development and Build Configurations</a>
-So far, we have used a common Webpack configuration file to handle development and production code. However, it is possible to introduce a configuration file for each mode. To do so create two files in your root repository: `webpack.dev.js` and ``webpack.prod.js` and copy paste your `webpack.config.js` code in each. After that you need to update your `package.json` scripts:
+So far, we have used a common Webpack configuration file to handle development and production code. However, it is possible to introduce a configuration file for each mode. To do so create two files in your root repository: `webpack.dev.js` and `webpack.prod.js` and copy paste your `webpack.config.js` code in each. After that you need to update your `package.json` scripts:
 ``` json
 {
   ...
