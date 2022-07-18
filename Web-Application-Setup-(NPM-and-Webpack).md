@@ -484,32 +484,25 @@ You have integrated Babel successfully! Try to run your application in IE and yo
 
 Install ESLint:
 ``` shell
-npm install eslint
+npm install eslint @babel/eslint-parser --save-dev
 ```
+> Note: `@babel/eslint-parser` is a parser that allows ESLint to run on source code that is transformed by Babel.
 
-Since the project uses Webpack, you have to tell Webpack that you want to use ESLint in your build process. Therefore you can install eslint-loader on the command line to your project's dependencies from your project's root folder:
+Since the project uses Webpack, you have to tell Webpack that you want to use ESLint in your build process. Therefore you can install [eslint-webpack-plugin](https://webpack.js.org/plugins/eslint-webpack-plugin/) in the command line to your project's dependencies from your project's root folder:
 ``` shell
-npm install --save-dev eslint-loader
-npm install --save-dev babel-eslint
+npm install eslint-webpack-plugin --save-dev
 ```
-> Attention: if you get an **ERESOLVE unable to resolve dependency tree** Error (NPM v7 or higher) you need to write the command like so: `npm install --save-dev eslint-loader --legacy-peer-deps` ([see issue](https://stackoverflow.com/questions/56738226/how-to-fix-the-peer-dependencies-installation-problem))
 
-Next, you can use the Webpack Loader for ESLint in your `webpack.config.js` files:
+Next, you can use ESLint in your `webpack.config.js` files (see ESLint options [here](https://eslint.org/docs/latest/developer-guide/nodejs-api#-new-eslintoptions)):
 
 ``` javascript
-{
-  ...
-  module: {
-    // configuration regarding modules
-    rules: [
-      {
-        test: /\.(js)$/,
-        exclude: /node_modules/, // files to exclude
-        use: ['babel-loader', 'eslint-loader']
-      }
-    ]
-  },
-}
+const ESLintPlugin = require('eslint-webpack-plugin');
+
+module.exports = {
+  // ...
+  plugins: [new ESLintPlugin(options)],
+  // ...
+};
 ```
 
 Now we have to define a configuration for ESLint. For that create a `.eslintrc` file in root directory of the project.
@@ -517,7 +510,7 @@ Now we have to define a configuration for ESLint. For that create a `.eslintrc` 
 ``` json
 // inside .eslintrc
 {
-  "parser": "babel-eslint",
+  "parser": "@babel/eslint-parser",
   "rules": {}
 }
 ```
