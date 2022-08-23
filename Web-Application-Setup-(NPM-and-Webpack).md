@@ -10,6 +10,7 @@
 
 ## Prerequisites
 - Download and install [Node.js](https://nodejs.org/)
+- Check the installed npm version (`npm -v`) - this tutorial is based on v 8.18.0
 - Install IDE of your choice (eg. [VS Code](https://code.visualstudio.com/download))
 
 ## <a name="npm_setup">1. Setup project with npm</a>
@@ -83,8 +84,9 @@ To test if your project setup works, write a console.log()-statement inside inde
 console.log("Hello npm project!");
 ```
 
-Run project with CMD from root to see the console message:
+Run your script with CMD to see the console message:
 ``` shell
+cd ../
 node src/index.js
 ```
 
