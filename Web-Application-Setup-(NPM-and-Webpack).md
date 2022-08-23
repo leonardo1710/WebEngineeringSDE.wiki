@@ -258,6 +258,8 @@ the URL in the browser, you should see the console.log() from the `index.js` fil
 assets. You are now able to import other packages or script files into your index.js. They will be all
 bundled into your bundle.js file through Webpack. Try it out and examine your scripts in the Browser DevTool!
 
+> Note: You can ignore the `Failed to load resource: the server responded with a status of 404 (Not Found)` console error.
+
 ## <a name="webpack_prod">3. Production Build with Webpack</a>
 In Webpack there are two modes to build your Javascript application: 
 - **development** and 
@@ -279,7 +281,29 @@ our `npm scripts`  inside `package.json`:
   },
 ```
 When running `npm run build` (instead of npm start) in our command line, Webpack will generate a
-“real” bundle.js file in our /dist folder.
+“real” bundle.js file in our /dist folder. Take a look inside your `/dist/bundle.js`. It should look like this:
+```js
+console.log("Hello npm project!");
+```
+Not really exciting... To see a little bit more how Webpack bundles our `index.js` resources, let's update it:
+
+```js 
+// index.js
+const user = "susan";
+console.log(`hello ${user}, welcome to your npm project!`);
+
+for(let i = 0; i < 5; i++){
+  console.log(`hello ${user}, welcome to your npm project!`);
+}
+```
+Now after running `npm run build` your `bundle.js` will look like the following:
+
+``` js
+// bundle.js
+(()=>{console.log("hello susan, welcome to your npm project!");for(let o=0;o<5;o++)console.log("hello susan, welcome to your npm project!")})();
+```
+As you can see, Webpack minified and obfuscated your `index.js` file contents. Besides that, it "resolved" the variable value from our `const user` variable. To see how Webpack bundles multiple files/modules into your `bundle.js` you can add an import statement at the top of your `index.js` (eg `import axios from "axios";`) and run the `build` command again.
+
 To check whether all is running correctly with the dist folder, we can run the generated
 `bundle.js` on any local web server. For example:
 
