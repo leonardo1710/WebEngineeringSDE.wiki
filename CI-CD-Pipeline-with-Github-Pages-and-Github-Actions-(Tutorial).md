@@ -51,3 +51,35 @@ jobs:
         echo test the checkout action,
         ls -a
 ```
+
+Next a commit must be made so that the yml file is in your repository. This can be done via the Github GUI by clicking `Start commit`. Here you only have to enter a commit message. 
+What this yaml file does is the following: in the event of `push` on a branch called `release` do
+* spawn an ubuntu machine with lates version
+* checkout the repo 
+* echo "test the checkout action" on the machine
+* list all existing files and directories of the machine
+
+![Commit main.yml]()
+
+In order to have the new yml file locally in the `.github/workflows/` folder, you have to pull the change from the remote:
+``` shell
+git pull
+```
+## Create a Release Branch
+Our goal is to deploy the web application each time we push to a branch called `Release`. For that, we must first create a branch and push it to our remote.
+
+``` git bash
+git branch release
+git checkout release
+git add .
+git commit -m "test the workflow"
+git push --set-upstream origin release
+```
+
+Now you should see in the GitHub repository under `Actions` that a new workflow has been triggered. If the workflow is currently executing, the status is indexed in yellow, if the workflow has finished executing, the status is green. If there were errors while executing the workflow, the status will be colored red:
+
+![workflow page github actions]()
+
+If you click the workflow and on `build` you can see a detailed build process. In our case you should find the name of our step called "Run a multi-line script" which prints the echo message and a list of our repository files (this is because we first checked out the github repository on the ubuntu machine).
+
+![detailes workflow steps]()
