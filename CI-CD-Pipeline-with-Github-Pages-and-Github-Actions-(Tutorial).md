@@ -59,7 +59,7 @@ What this yaml file does is the following: in the event of `push` on a branch ca
 * echo "test the checkout action" on the machine
 * list all existing files and directories of the machine
 
-![Commit main.yml]()
+![start_commit_github_actions](https://user-images.githubusercontent.com/58170984/186445879-da88ac22-6ed4-4c3c-844c-7ffe4affe079.PNG)
 
 In order to have the new yml file locally in the `.github/workflows/` folder, you have to pull the change from the remote:
 ``` shell
@@ -78,11 +78,11 @@ git push --set-upstream origin release
 
 Now you should see in the GitHub repository under `Actions` that a new workflow has been triggered. If the workflow is currently executing, the status is indexed in yellow, if the workflow has finished executing, the status is green. If there were errors while executing the workflow, the status will be colored red:
 
-![workflow page github actions]()
+![github_actions_workflowscreen](https://user-images.githubusercontent.com/58170984/186445733-72e84c5b-1206-4334-b02a-537feb20e1c6.PNG)
 
 If you click the workflow and on `build` you can see a detailed build process. In our case you should find the name of our step called "Run a multi-line script" which prints the echo message and a list of our repository files (this is because we first checked out the github repository on the ubuntu machine).
 
-![detailed workflow steps]()
+![github_actions_workflow_detail](https://user-images.githubusercontent.com/58170984/186445798-5a21951b-306d-4307-87c1-f188a87929ff.PNG)
 
 ## Adapt the Workflow to build your application
 In the next step, we will update the workflow to run our npm/Webpack build process in an automate manner on our ubuntu machine. In the case of our application, the first step is to run the `npm run build` command. In order to run npm commands, `Node.js` must be installed on the instance. To do this, we use another official GitHub action, `setup-node-action`. For that delete the `echo` and `ls` commands and add the following:
@@ -130,7 +130,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
-
+      with:
+        persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal access token.
+        fetch-depth: 0 # otherwise, there would be errors pushing refs to the destination repository.
     - name: Build the application
       uses: actions/setup-node@v1
       with:
@@ -148,7 +150,7 @@ jobs:
         git config --local user.name "GitHub Action"
         git commit -m 'deploy'
     - name: Force push to destination branch
-      uses: ad-m/github-push-action@v0.5.0
+      uses: ad-m/github-push-action@master
       with:
         # Token for the repo. Can be passed in using $\{{ secrets.GITHUB_TOKEN }}
         github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -162,17 +164,16 @@ jobs:
 ```
 Again, after changing the `main.yml` file commit and push your changes to trigger the workflow.
 If you take a look into your Github repository, you should be able to see the workflow under the actions on the one hand, and on the other hand you should find a branch `gh-pages` under your branches. This branch was created with the help of the script. This branch contains only the contents of the `dist` folder:
-
-![dist folder inside gh-pages branch]()
+![image](https://user-images.githubusercontent.com/58170984/186445496-17ba5022-a44a-433c-8641-2bd52e49ccba.png)
 
 ## Activate Github Pages
 Now that we configured the workflow successfully we must activate Github Pages. Therefore, navigate under `Settings` -> `Pages` and select the `gh-pages` branch as a source.
 
-![activate gh-pages]()
+![activate_ghpages](https://user-images.githubusercontent.com/58170984/186445163-7886196d-31f6-4c8f-adf0-9ac3f39266fc.PNG)
 
-The deployment of the page might take a few minutes. When GitHub Pages is done deploying, it should say "Your site is published at https://username.github.io/app-name/" in green. Click on the link to see the result:
+The deployment of the page might take a few minutes. When GitHub Pages is done deploying, it should say "Your site is published at https://username.github.io/app-name/". Click on the link to see the result:
 
-![final result]()
+![image](https://user-images.githubusercontent.com/58170984/186445010-bdc4afe5-aa61-4284-a17c-7f302e2eaaf4.png)
 
 Nice, the CI/CD pipeline is ready. From now on, the page will be redeployed automatically whenever it is pushed to the release branch.
 
