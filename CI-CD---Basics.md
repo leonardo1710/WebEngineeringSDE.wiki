@@ -9,3 +9,17 @@ Continuous Integration is the process of continuously integrating code (eg. new 
 
 # What is Continuous Delivery/Deployment (CD)?
 The process of Continuous Deployment builds upon a Continuous Integration pipeline: it can only be established if there is an existing build and test automation. Continuous Deployment automates the process of releasing a build to your production server (eg. to your customers). If a change in the source code builds successfully (CI) it is automatically deployed to your production environment. This speeds up the release process and reduces the risk of errors and makes your application more stable and reliable.
+
+# CI/CD Workflow
+A typical CI/CD Workflow looks like the following:
+![image](https://user-images.githubusercontent.com/58170984/186418953-cbb59587-f2b6-4011-a756-dd4590b01828.png)
+
+# Important CI/CD Principles
+* Modular design: The system should be structured to support iterative releases. Avoid tight coupling between components. Implement metrics that help identify problems in real-time.
+* Test-driven development: practice test-driven development to keep code in a deployable state at all times. Comprehensive and robust automated test suite.
+* Small Iterations: Always keep new features small enough to be implemented within a few days.
+* Production-oriented staging: The development team can push code into production-like staging environments. This ensures that the new version of the software will work in the production environment.
+* Instant deployment: anyone can deploy any version of the software to any environment on demand at the "push of a button".
+* "You build it, you run it": All autonomous development teams should be responsible for the quality and stability of the software they build.
+
+> When do I run CI/CD? When every developer on the team can stop their work and move the current development version of the code into production within 20 minutes or less, without anyone worrying about what might happen -. Congratulations, in this case, CI/CD is successfully implemented!
