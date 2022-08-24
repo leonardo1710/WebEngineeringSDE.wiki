@@ -168,4 +168,12 @@ If you take a look into your Github repository, you should be able to see the wo
 ## Activate Github Pages
 Now that we configured the workflow successfully we must activate Github Pages. Therefore, navigate under `Settings` -> `Pages` and select the `gh-pages` branch as a source.
 
+![activate gh-pages]()
 
+The deployment of the page might take a few minutes. When GitHub Pages is done deploying, it should say "Your site is published at https://username.github.io/app-name/" in green. Click on the link to see the result:
+
+![final result]()
+
+Nice, the CI/CD pipeline is ready. From now on, the page will be redeployed automatically whenever it is pushed to the release branch.
+
+## Resources
