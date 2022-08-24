@@ -16,3 +16,5 @@ A job is part of a workflow. Each job can have multiple steps that execute in th
 Actions are the smallest building part of workflows. You can create your own actions or use predefined actions provided by the Github community.
 ### <a name="runner">Runner</a>
 Runners are the servers on which the workflows run. Github provides some predefined runners that you can use. It is also possible to host your own runner. If you use runners from Github itself you can choose from different OS runners: Ubuntu Linux, Microsoft Windows or macOS.
+
+![Example Event and Workflow in Github Actions](https://docs.github.com/assets/cb-33882/images/help/images/overview-actions-event.png)
