@@ -7,6 +7,7 @@
 4. [Integrate Babel in project (Transpilation tool for advanced browser support)](#babel)
 5. [Integrate ESLint with Webpack and Babel](#eslint)
 6. [SASS with Webpack and Babel](#sass)
+7. [Add Typescript support](#typescript)
 
 ## Prerequisites
 - Download and install [Node.js](https://nodejs.org/)
@@ -620,6 +621,80 @@ console.log(`hello ${user}, welcome to your npm project!`);
 ...
 ```
 The SCSS to CSS conversion should work now. Run your development server to see if it works.
+
+## <a name="typescript">7. Add Typescript Support</a>
+To allow Typescript `.ts` files in your project, you need to install its dependencies and configure the `ts-loader` in the webpack configuration.
+
+``` shell 
+npm i ts-loader typescript
+```
+Add the loader in your `webpack.config.js` module rules section like this. Don't forget to add the `ts` extension:
+
+``` js
+// webpack.common.js or webpack.config.js
+module.exports = {
+...
+  module: {
+    // configuration regarding modules
+    rules: [
+      ...
+      { // define typescript loader and file extensions
+        test: /\.tsx?/,
+        use: 'ts-loader',
+        exclude: /node_modules/,
+      },
+    ],
+  },
+  resolve: {
+    // options for resolving module requests
+    extensions: ['*', '.js', '.ts'], // files to load
+  },
+}
+```
+
+Next create a `tsconfig.json` file inside your root directory. The presence of a `tsconfig.json` file in a directory indicates that the directory is the root of a TypeScript project. The `tsconfig.json` file specifies the root files and the compiler options required to compile the project ((See documentation)[https://www.typescriptlang.org/docs/handbook/tsconfig-json.html]).
+
+``` json
+// tsconfig.json
+{
+  "compilerOptions": {
+    "outDir": "./dist/",
+    "noImplicitAny": true,
+    "module": "es6",
+    "target": "es5",
+    "allowJs": true,
+    "moduleResolution": "node"
+  }
+}
+```
+
+Let's create a test typescript file to test our setup. In my case I created a `test.ts` file inside `/src/scripts` directory:
+
+``` ts
+// test.ts
+export function printMessage(msg: string | string[]) {
+  if (typeof msg === "string") {
+    console.log(`welcome ${msg}`);
+  } else {
+    console.log(`welcom ${msg.join()}`);
+  }
+}
+```
+Then imported the `printMessage` function in `index.js`:
+
+``` js
+// index.js
+import './styles/style.scss';
+import { printMessage } from './scripts/test.ts';
+
+const user = 'susan';
+console.log(`hello ${user}, welcome to your npm project!`);
+
+printMessage(user);
+printMessage(['susan', 'eric', 'john']);
+```
+
+Now build or run your project to see if everything is working as expected!
 
 ## Example Repository
 See [here](https://github.com/leonardo1710/WebEngineeringSDE/tree/main/2WebDeveloperToolchain/my-project) for a working example repository from this guide.
