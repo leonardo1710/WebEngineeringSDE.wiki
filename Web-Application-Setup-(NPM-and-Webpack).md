@@ -585,7 +585,7 @@ module: {
       {
         test: /\.(js)$/,
         exclude: /node_modules/, // files to exclude
-        use: ['babel-loader', 'eslint-loader'],
+        use: ['babel-loader'],
       },
       // CSS and SASS
       {
@@ -615,7 +615,9 @@ Inside `/src/index.js`:
 ``` javascript
 import './styles/style.scss';
 
-console.log('Hello npm project!');
+const user = 'susan';
+console.log(`hello ${user}, welcome to your npm project!`);
+...
 ```
 The SCSS to CSS conversion should work now. Run your development server to see if it works.
 
