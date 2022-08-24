@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest # run ubuntu
 
     steps:
-    - uses: actions/checkout@v2 # checkout your repo - this is an official action provided by GitHub
+    - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
 
     - name: Run a multi-line script
       run: |
@@ -82,4 +82,90 @@ Now you should see in the GitHub repository under `Actions` that a new workflow 
 
 If you click the workflow and on `build` you can see a detailed build process. In our case you should find the name of our step called "Run a multi-line script" which prints the echo message and a list of our repository files (this is because we first checked out the github repository on the ubuntu machine).
 
-![detailes workflow steps]()
+![detailed workflow steps]()
+
+## Adapt the Workflow to build your application
+In the next step, we will update the workflow to run our npm/Webpack build process in an automate manner on our ubuntu machine. In the case of our application, the first step is to run the `npm run build` command. In order to run npm commands, `Node.js` must be installed on the instance. To do this, we use another official GitHub action, `setup-node-action`. For that delete the `echo` and `ls` commands and add the following:
+
+```yml
+name: Deploy to GitHub Pages
+
+on:
+  push: 
+    branches: [ release ] # is triggered if push event in release branch occurs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # run ubuntu
+
+    steps:
+    - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
+
+    - name: Build the application
+      uses: actions/setup-node@v1
+      with:
+        node-version: '12.x'
+    - run: npm i # install dependencies; eg node_modules
+    - run: npm install eslint -g -D # install eslint globally to prevent ESLint not found errors
+    - run: eslint --init # init eslint config
+    - run: npm run build # run build
+```
+
+Afterwards commit your changes again and push to the release branch to check if everything is working. This step will take a little bit longer than the previous workflow, since we are installing all dependencies and building the whole application.
+
+> Note: if you face an ESLint configuration not found error, you are probably gitignoring the .eslintrc. Make sure to remove it from your .gitignore file.
+
+All we need to do now is push the generated `/dist` folder to the publishing directory of our GitHub Pages site. In a manual setup, you would do this by changing to the folder where the files were generated. This would eventually be initialized as a new Git repository and the contained files would be pushed into the publishing directory (gh-pages). This is exactly what we will now do automatically:
+
+``` yml
+name: Deploy to GitHub Pages
+
+on:
+  push: 
+    branches: [ release ] # is triggered if push event in release branch occurs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # run ubuntu
+
+    steps:
+    - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
+
+    - name: Build the application
+      uses: actions/setup-node@v1
+      with:
+        node-version: '12.x'
+    - run: npm i # install dependencies; eg node_modules
+    - run: npm install eslint -g -D
+    - run: eslint --init
+    - run: npm run build # run build
+    - name: Init new repo in dist folder and commit generated files
+      run: |
+        cd dist
+        git init
+        git add -A
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git commit -m 'deploy'
+    - name: Force push to destination branch
+      uses: ad-m/github-push-action@v0.5.0
+      with:
+        # Token for the repo. Can be passed in using $\{{ secrets.GITHUB_TOKEN }}
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        # Destination branch to push changes
+        branch: gh-pages
+        # Use force push to fully overwrite the destination branch
+        force: true
+        # We have to push from the folder where files were generated.
+        # Same were the new repo was initialized in the previous step
+        directory: dist
+```
+Again, after changing the `main.yml` file commit and push your changes to trigger the workflow.
+If you take a look into your Github repository, you should be able to see the workflow under the actions on the one hand, and on the other hand you should find a branch `gh-pages` under your branches. This branch was created with the help of the script. This branch contains only the contents of the `dist` folder:
+
+![dist folder inside gh-pages branch]()
+
+## Activate Github Pages
+Now that we configured the workflow successfully we must activate Github Pages. Therefore, navigate under `Settings` -> `Pages` and select the `gh-pages` branch as a source.
+
+
