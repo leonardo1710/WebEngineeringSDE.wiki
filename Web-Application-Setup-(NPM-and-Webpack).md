@@ -510,14 +510,9 @@ You have integrated Babel successfully! Try to run your application in IE and yo
 
 Install ESLint:
 ``` shell
-npm install eslint @babel/eslint-parser --save-dev
+npm install eslint-webpack-plugin eslint @babel/eslint-parser --save-dev
 ```
-> Note: `@babel/eslint-parser` is a parser that allows ESLint to run on source code that is transformed by Babel.
-
-Since the project uses Webpack, you have to tell Webpack that you want to use ESLint in your build process. Therefore you can install [eslint-webpack-plugin](https://webpack.js.org/plugins/eslint-webpack-plugin/) in the command line to your project's dependencies from your project's root folder:
-``` shell
-npm install eslint-webpack-plugin --save-dev
-```
+> Note: `@babel/eslint-parser` is a parser that allows ESLint to run on source code that is transformed by Babel. Since the project uses Webpack, you have to tell Webpack that you want to use ESLint in your build process. Therefore `eslint-webpack-plugin` ([eslint-webpack-plugin](https://webpack.js.org/plugins/eslint-webpack-plugin/)) is installed too.
 
 Next, you can use ESLint in your `webpack.config.js` files (see ESLint options [here](https://eslint.org/docs/latest/developer-guide/nodejs-api#-new-eslintoptions)):
 
@@ -531,7 +526,8 @@ module.exports = {
 };
 ```
 
-Now we have to define a configuration for ESLint. For that create a `.eslintrc` file in root directory of the project.
+Now we can define a configuration for ESLint. For that create a `.eslintrc` file in root directory of the project. 
+> Note: if you use a `.eslintrc` file you need to remove the `options` object from inside your webpack configuration file; eg: `new ESLintPlugin()`.
 
 ``` json
 // inside .eslintrc
@@ -542,18 +538,16 @@ Now we have to define a configuration for ESLint. For that create a `.eslintrc` 
 ```
 
 Now you can define your own linting rules for your project ([ESLint rules](https://eslint.org/docs/rules/)). 
-You can also define a sharable ESLint configuration, for example [Airbnb lint configuration](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb) which is based on [Airbnb's Stye Guide](https://github.com/airbnb/javascript).
+You can also define a sharable ESLint configuration, for example [Airbnb lint configuration](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb) which is based on [Airbnb's Stye Guide](https://github.com/airbnb/javascript). 
 
 To do so, you have to install it with npm:
 ``` shell
 npx install-peerdeps --dev eslint-config-airbnb
 ```
-> Note: if your NPM version is > 6 you might run into an `ERR undefined` when installing the eslint-config-airbnb package. To solve this error run `npm install eslint --save-dev` to install the correct packages. See [this Stackoverflow issue](https://stackoverflow.com/questions/66967270/err-undefined-while-installing-airbnb-eslint/67375717#67375717) for more details.
-
 And extend your `.eslintrc`:
 ``` json
 {
-  "parser": "babel-eslint",
+  "parser": "@babel/eslint-parser",
   "extends": "airbnb",
   "rules": {
     "no-console": "off" // to disable warnings when logging to console
@@ -561,7 +555,19 @@ And extend your `.eslintrc`:
 }
 ```
 
-When you try to run your project with `npm start` you probably will see some error or warning messages (based on your linting rules). If you installed the ESLint extension in VSCode, you should see linting errors in your editor (don't forget to restart VSCode after installation).
+When you try to run your project with `npm start` you probably will see some error or warning messages (based on your linting rules). If you installed the ESLint extension in VSCode, you should see linting errors in your editor (don't forget to restart VSCode after installation). To successfully run the project again, you must solve all errors from ESLint or update your custom rules in `.eslintrc`. For example, to ignore LF/CRLF linebreak errors or the no-plusplus error add the following:
+
+``` json
+{
+  "parser": "@babel/eslint-parser",
+  "extends": "airbnb",
+  "rules": {
+    "no-console": "off",   // disable warnings when logging to console
+    "linebreak-style": 0,  // disable LF and CRLF linebreak errors
+    "no-plusplus": "off"   // disable no-plusplus errors
+  }
+}
+```
 
 ## <a name="sass">6. SASS with Webpack and Babel</a>
 Sass is an extension (pre-processor) to CSS which will be converted to CSS during build time. To use Sass in our Webpack project we need to install it via npm and install all necessary loaders (just like with eslint or babel):
