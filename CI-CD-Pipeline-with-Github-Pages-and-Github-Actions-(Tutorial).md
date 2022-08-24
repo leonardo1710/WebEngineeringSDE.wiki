@@ -15,3 +15,39 @@ By default, GitHub Pages uses a branch called `gh-pages` as the deployment sourc
 * GitHub Pages must not exceed 1GB in size
 * Bandwidth limit of 100GB per month
 * 10 builds/hour
+
+## Create a Github Action Workflow
+A first step for building the application CI/CD pipeline is to create a GitHub Action. In your repository, select the `Actions` tab.
+
+Here you can select preconfigured workflows (e.g. Deploy Node.js to Azure Web App, Deploy to Amazon ECS) or create your own workflow. Please select `set up a workflow yourself` here:
+
+![Github Actions First Page]()
+
+GitHub Actions now suggests a `main.yml` file. Take a close look at the file. As you can see, a workflow in GitHub Actions consists of:
+* Workflows are defined in a YAML file located in the `.github/workflows` directory of your repo
+* One or more events can trigger the workflow (e.g. on: push or on: pull_request)
+* Each workflow has a number of jobs
+* Each job starts on a new instance (e.g. Ubuntu-latest)
+* Each job consists of several steps, in which single actions or bash commands are executed
+
+For now, delete all contents of the main.yml file and insert the following configuration.
+
+``` yml
+name: Deploy to GitHub Pages
+
+on:
+  push: 
+    branches: [ release ] # is triggered if push event in release branch occurs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # run ubuntu
+
+    steps:
+    - uses: actions/checkout@v2 # checkout your repo - this is an official action provided by GitHub
+
+    - name: Run a multi-line script
+      run: |
+        echo test the checkout action,
+        ls -a
+```
