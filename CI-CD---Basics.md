@@ -24,5 +24,4 @@ A typical CI/CD Workflow looks like the following:
 
 ## When do I run CI/CD? 
 > When every developer on the team can stop their work and move the current development version of the code into production within 20 minutes or less, without anyone worrying about what might happen. 
-
 > Congratulations, in this case, CI/CD is successfully implemented!
