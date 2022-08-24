@@ -23,4 +23,6 @@ A typical CI/CD Workflow looks like the following:
 * "You build it, you run it": All autonomous development teams should be responsible for the quality and stability of the software they build.
 
 ## When do I run CI/CD? 
-> When every developer on the team can stop their work and move the current development version of the code into production within 20 minutes or less, without anyone worrying about what might happen -. Congratulations, in this case, CI/CD is successfully implemented!
+> When every developer on the team can stop their work and move the current development version of the code into production within 20 minutes or less, without anyone worrying about what might happen. 
+
+> Congratulations, in this case, CI/CD is successfully implemented!
