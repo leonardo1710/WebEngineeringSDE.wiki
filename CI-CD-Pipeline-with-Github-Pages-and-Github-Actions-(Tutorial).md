@@ -21,7 +21,7 @@ A first step for building the application CI/CD pipeline is to create a GitHub A
 
 Here you can select preconfigured workflows (e.g. Deploy Node.js to Azure Web App, Deploy to Amazon ECS) or create your own workflow. Please select `set up a workflow yourself` here:
 
-![Github Actions First Page]()
+![githubactions_first_page](https://user-images.githubusercontent.com/58170984/186446094-47752f7b-924d-4803-ba56-8c80f41b058a.PNG)
 
 GitHub Actions now suggests a `main.yml` file. Take a close look at the file. As you can see, a workflow in GitHub Actions consists of:
 * Workflows are defined in a YAML file located in the `.github/workflows` directory of your repo
