@@ -180,5 +180,3 @@ The deployment of the page might take a few minutes. When GitHub Pages is done d
 ![image](https://user-images.githubusercontent.com/58170984/186445010-bdc4afe5-aa61-4284-a17c-7f302e2eaaf4.png)
 
 Nice, the CI/CD pipeline is ready. From now on, the page will be redeployed automatically whenever it is pushed to the release branch.
-
-## Resources
