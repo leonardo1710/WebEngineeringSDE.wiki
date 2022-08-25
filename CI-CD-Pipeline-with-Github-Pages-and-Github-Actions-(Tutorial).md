@@ -45,7 +45,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
-
+      with:
+        persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal access token.
+        fetch-depth: 0 # otherwise, there would be errors pushing refs to the destination repository.
     - name: Run a multi-line script
       run: |
         echo test the checkout action,
@@ -80,7 +82,7 @@ Now you should see in the GitHub repository under `Actions` that a new workflow 
 
 ![github_actions_workflowscreen](https://user-images.githubusercontent.com/58170984/186445733-72e84c5b-1206-4334-b02a-537feb20e1c6.PNG)
 
-If you click the workflow and on `build` you can see a detailed build process. In our case you should find the name of our step called "Run a multi-line script" which prints the echo message and a list of our repository files (this is because we first checked out the github repository on the ubuntu machine).
+If you select the workflow and click on `build`, you can see the detailed build process. In our case you should find the name of our step called "Run a multi-line script" which prints the echo message and a list of our repository files (this is because we first checked out the github repository on the ubuntu machine).
 
 ![github_actions_workflow_detail](https://user-images.githubusercontent.com/58170984/186445798-5a21951b-306d-4307-87c1-f188a87929ff.PNG)
 
@@ -100,14 +102,16 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3 # checkout your repo - this is an official action provided by GitHub
-
+      with:
+        persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal access token.
+        fetch-depth: 0 # otherwise, there would be errors pushing refs to the destination repository.
     - name: Build the application
       uses: actions/setup-node@v1
       with:
         node-version: '12.x'
     - run: npm i # install dependencies; eg node_modules
-    - run: npm install eslint -g -D # install eslint globally to prevent ESLint not found errors
-    - run: eslint --init # init eslint config
+    - run: npm install eslint -g -D
+    - run: eslint --init
     - run: npm run build # run build
 ```
 
@@ -115,7 +119,7 @@ Afterwards commit your changes again and push to the release branch to check if 
 
 > Note: if you face an ESLint configuration not found error, you are probably gitignoring the .eslintrc. Make sure to remove it from your .gitignore file.
 
-All we need to do now is push the generated `/dist` folder to the publishing directory of our GitHub Pages site. In a manual setup, you would do this by changing to the folder where the files were generated. This would eventually be initialized as a new Git repository and the contained files would be pushed into the publishing directory (gh-pages). This is exactly what we will now do automatically:
+All we need to do now is push the generated `/dist` folder to the publishing directory of our GitHub Pages site. In a manual setup, you would do this by changing to the folder where the files were generated. This would eventually be initialized as a new Git repository and the contained files would be pushed into the publishing directory (gh-pages). This is exactly what we will do automatically:
 
 ``` yml
 name: Deploy to GitHub Pages
