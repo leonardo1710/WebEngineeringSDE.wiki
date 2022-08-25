@@ -1,7 +1,7 @@
 # Build a CI/CD Pipeline with Github Pages and Github Actions
 
 ## Prerequisites
-* Project Setup with npm and Webpack (see [Web Application Setup (NPM and Webpack)](https://github.com/leonardo1710/WebEngineeringSDE/wiki/Web-Application-Setup-(NPM-and-Webpack))
+* Project Setup with npm and Webpack (see [Web Application Setup (NPM and Webpack)](https://github.com/leonardo1710/WebEngineeringSDE/wiki/Web-Application-Setup-(NPM-and-Webpack)))
 * Create a new Project Repository on Github (with your project setup)
 
 ## What is GitHub Pages?
