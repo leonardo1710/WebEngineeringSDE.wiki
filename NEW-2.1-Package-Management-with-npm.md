@@ -1,5 +1,3 @@
-# 2.1 Package Management with npm
-
 ## Prerequisites
 * Download and installation of [Node.js](https://nodejs.org/en/docs) (v.18.16 or later)
 * Check the installed npm version (`npm -v`) - this tutorial is based on v 9.6.1
