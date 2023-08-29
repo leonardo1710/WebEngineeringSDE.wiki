@@ -6,7 +6,10 @@
 
 ## Setup
 Inside your prefered working directory:
-`npm create vite@latest`
+
+```
+npm create vite@latest
+```
 
 Afterwards select `Vanilla` and `TS`.
 
