@@ -217,8 +217,7 @@ import './style.scss';
 
 Result should look like this:
 
-![image](https://user-images.githubusercontent.com/58170984/188427235-2d82ab4f-c683-4a6d-907b-6d07075e1d79.png)
-
+![image](https://github.com/leonardo1710/WebEngineeringSDE/assets/58170984/8eecccf2-9a52-4d6a-bc2c-d166a040fec2)
 
 
 For more information visit [Vite Getting Started](https://vitejs.dev/guide/)
