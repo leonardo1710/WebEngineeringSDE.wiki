@@ -222,3 +222,10 @@ Result should look like this:
 
 For more information visit [Vite Getting Started](https://vitejs.dev/guide/)
 
+## Exercise
+* Setup a project using Vite. Alternatively, you can use another build- and bundling tool of your choice (e.g. Webpack)
+* Configure the project to use Typescript as a primary language (depending on your build tool)
+* Enable code linting and formatting for your project - include a npm script to enforce those rules
+
+ 
+
