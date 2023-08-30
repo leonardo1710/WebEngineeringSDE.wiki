@@ -1,8 +1,9 @@
-## Prerequisites
+# Prerequisites
 * Download and installation of [Node.js](https://nodejs.org/en/docs) (v.18.16 or later)
 * Check the installed npm version (`npm -v`) - this tutorial is based on v 9.6.1
 * Download and install a IDE of your choice (e.g. [VSCode](https://code.visualstudio.com/download))
 
+# Package Management
 ## Why do we need Package Managers?
 Package managers like [NPM](), [pNPM]() and [Yarn]() help to automate the following:
 * Find and download packages needed in your application
@@ -97,4 +98,70 @@ NPM scripts can then be run from inside your terminal. To run the script inside 
 * Create an `index.js` file which runs some Javascript code
 * Define a script inside your `package.json` which executes the `index.js` file
 * Play around with dependencies and keep track of what is happening inside your `package.json`, e.g. install a dependency, use the dependency inside your `index.js`, use a specific version of that dependency, remove the dependency
+
+# Build Management and Module Bundling
+
+## Bundling and Modules
+A bundler serves as a developmental instrument merging multiple JavaScript code files into a singular one, primed for production and browser loading. One remarkable aspect of bundlers is their ability to construct a dependency graph while navigating through your initial code files. This signifies that starting from the designated entry point, the bundling tool effectively monitors the dependencies of your source files as well as any third-party dependencies they rely upon.
+
+Without dependency management, project bundlers and/or native ES modules we would add Javascript files to our HTML like this:
+``` html
+<!DOCTYPE html>
+<html>
+  <head>
+    ...
+  </head>
+  <body>
+    <h1>Hello Webpack</h1>
+    <script src="../src/index.js"></script>
+<script src="../src/myscript2.js"></script>
+<script src="../src/myscript3.js"></script>
+  </body>
+</html>
+```
+However, this may become a tedious task over time, because you have to keep track of what Javascript you link to your HTML file (if we have many dependencies, different source files, that depend on a specific order and so on). 
+
+In 2015 ECMAScript 6 standardized a declarative syntax for JavaScript `import` and `export` values. However, browsers did not support ECMAScript modules natively yet. So bundlers like [Webpack](https://webpack.js.org/) and [Rollup](https://rollupjs.org/) produced JavaScript files without ECMAScript module syntax. Webpack uses its own mechanism for splitting code into chunks and loading them dynamically. Rollup relies on the module loader RequireJS to be present at runtime.
+
+Bundlers will generate one JavaScript bundle from all your source code inside a given folde (e.g. `/src`), which will be automatically put into a production or `/dist` folder afterwards. Then, it can be used in our entry point HTML file the following way:
+``` html
+<h1>Hello Webpack</h1>
+<!-- Instead of 
+<script src="../src/index.js"></script>
+<script src="../src/myscript2.js"></script>
+<script src="../src/myscript3.js"></script>
+...
+-->
+<script src="bundle.js"></script>
+```
+
+## Modules
+Finally, in 2016 browsers started to support the new script types and therefore the `import` and `export` syntax can be used in most modern browsers. See [JS Modules Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+
+### Are Bundling Tools obsolete?
+In simple web applications the usage of ES modules only is probably enough. But bundling tools come with a lot more features than JavaScript bundling, for example:
+* optimize code (dead branches, unreachable and unused code)
+* pre and post processing steps like minification, obfuscation, transpilation (SCSS/SASS, TypeScript, JSX)
+* provide development tools like dev servers, proxies, hot module reloarding etc
+* static asset management
+
+## Bundling Approaches - Vite vs. Webpack
+As applications have become more complex and larger, the amount of JavaScript code has also increased. This has led to performance issues with bundling tools like Webpack. The extended wait times for starting a development server and the slow feedback loops can significantly impact developer productivity and satisfaction. Vite tackles these problems by making use of the built-in support for ES modules in browsers and leveraging advancements in JavaScript tools written in languages that can be compiled to native code. This results in quicker development builds and hot module replacement, ultimately improving the overall development experience.
+
+When starting a development server, a bundler-based build approach has to crawl and build your entire application before it can be served (see figure below).
+![image](https://github.com/leonardo1710/WebEngineeringSDE/assets/58170984/5b13fac5-3cab-4c2e-b226-0a69cdcb19ca)
+*Bundle based Development Server ([Source](https://refine.dev/blog/what-is-vite-vs-webpack/#vite-vs-webpack))*
+
+Vite improves the development server start time by pre-bundling dependencies using [esbuild](https://esbuild.github.io/) which is written in Go and bundles dependencies 10-100x faster.
+
+![image](https://github.com/leonardo1710/WebEngineeringSDE/assets/58170984/7a5d0877-2372-4072-97b8-15a7c146e379)
+*Native ESM based Development Server ([Source](https://refine.dev/blog/what-is-vite-vs-webpack/#vite-vs-webpack))*
+
+## Project Setup Tutorials
+The following two tutorials describe how to setup a web application with proper build and dependency management, using either Webpack or Vite:
+* [Web Application Setup with Vite]()
+* [Web Application Setup with Webpack]()
+
+
+
  
