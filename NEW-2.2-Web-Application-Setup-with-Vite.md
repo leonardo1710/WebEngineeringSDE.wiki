@@ -178,6 +178,7 @@ Now that we've taken care of ESLint, let's go ahead and create the `.prettierrc`
 }
 ```
 [Here](https://prettier.io/docs/en/options.html) you can find a list of possible Prettier options to configure.
+
 Similar to ESLint you can define a `.prettierignore` file to disable formatting for specific files and folders:
 
 ``` .prettierignore
@@ -197,7 +198,7 @@ Sass is an extension (pre-processor) to CSS which will be converted to CSS durin
 npm add -D sass
 ```
 
-Now you can create a new stylesheet with your preferred syntax (eg. `.scss` or `.sass`) and use it out-of-the-box inside your JavaScript files:
+Now you can create a new stylesheet with your preferred syntax (eg. `.scss` or `.sass`) and use it out-of-the-box inside your JS and TS files:
 
 ``` css
 /* styles.scss */
@@ -208,9 +209,8 @@ body {
 }
 ```
 
-``` js
-// main.js
-import './src/styles/styles.scss';
+``` main.ts
+import './style.scss';
 
 // other js code ...
 ```
