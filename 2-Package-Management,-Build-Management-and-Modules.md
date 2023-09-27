@@ -159,8 +159,8 @@ Vite improves the development server start time by pre-bundling dependencies usi
 
 ## Project Setup Tutorials
 The following two tutorials describe how to setup a web application with proper build and dependency management, using either Webpack or Vite:
-* [Web Application Setup with Vite]()
-* [Web Application Setup with Webpack]()
+* [Web Application Setup with Vite](https://github.com/leonardo1710/WebEngineeringSDE/wiki/2.1-Vite-Web-Application-Setup)
+* [Web Application Setup with Webpack](https://github.com/leonardo1710/WebEngineeringSDE/wiki/2.2-Webpack-Web-Application-Setup)
 
 
 
