@@ -3,7 +3,7 @@
 * Check the installed npm version (`npm -v`) - this tutorial is based on v 9.6.1
 * Download and install a IDE of your choice (e.g. [VSCode](https://code.visualstudio.com/download))
 
-# Package Management
+# 1. Package Management
 ## Why do we need Package Managers?
 Package managers like [NPM](), [pNPM]() and [Yarn]() help to automate the following:
 * Find and download packages needed in your application
@@ -99,7 +99,7 @@ NPM scripts can then be run from inside your terminal. To run the script inside 
 * Define a script inside your `package.json` which executes the `index.js` file
 * Play around with dependencies and keep track of what is happening inside your `package.json`, e.g. install a dependency, use the dependency inside your `index.js`, use a specific version of that dependency, remove the dependency
 
-# Build Management and Module Bundling
+# 2. Build Management and Module Bundling
 
 ## Bundling and Modules
 A bundler serves as a developmental instrument merging multiple JavaScript code files into a singular one, primed for production and browser loading. One remarkable aspect of bundlers is their ability to construct a dependency graph while navigating through your initial code files. This signifies that starting from the designated entry point, the bundling tool effectively monitors the dependencies of your source files as well as any third-party dependencies they rely upon.
